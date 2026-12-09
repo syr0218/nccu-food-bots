@@ -217,7 +217,7 @@ def handle_user_input(user_text):
         contents.append(types.Content(role=role, parts=[types.Part.from_text(text=msg["content"])]))
 
     response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
+        model="gemini-2.5-flash",
         contents=contents,
         config=types.GenerateContentConfig(
             system_instruction=SYSTEM_PROMPT,
