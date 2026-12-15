@@ -2,6 +2,8 @@ import streamlit as st
 from groq import Groq
 
 API_KEY = st.secrets["GROQ_API_KEY"].strip()
+client = Groq(api_key=API_KEY)
+
 NCCU_RESTAURANTS_DB = """
 【政大周邊餐廳資料庫】
 1. 高句麗
