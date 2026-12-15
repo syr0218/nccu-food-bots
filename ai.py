@@ -1,9 +1,8 @@
 import streamlit as st
-from google import genai
-from google.genai import types
+from groq import Groq
 
 API_KEY = "AQ.Ab8RN6JcEdHgmguNKDqsoIKgkru21k-M4SDSiU1gTEnVbpN_2w"
-client = genai.Client(vertexai=True,api_key=API_KEY)
+client = Groq(api_key=API_KEY)
 NCCU_RESTAURANTS_DB = """
 【政大周邊餐廳資料庫】
 1. 高句麗
@@ -331,20 +330,16 @@ if "messages" not in st.session_state:
 def handle_user_input(user_text):
     st.session_state.messages.append({"role": "user", "content": user_text})
     
-    contents = []
-    for msg in st.session_state.messages:
-        role = "user" if msg["role"] == "user" else "model"
-        contents.append(types.Content(role=role, parts=[types.Part.from_text(text=msg["content"])]))
+    messages_for_api = [{"role": "system", "content": SYSTEM_INSTRUCTION}]
+for msg in st.session_state.messages:
+    messages_for_api.append({"role": msg["role"], "content": msg["content"]})
 
-    response = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=contents,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
-            temperature=0.3, # 調低溫度確保嚴格遵守資料庫內容
-        )
-    )
-    st.session_state.messages.append({"role": "assistant", "content": response.text})
+response = client.chat.completions.create(
+    model="llama-3.3-70b-versatile",
+    messages=messages_for_api,
+)
+reply = response.choices[0].message.content
+st.session_state.messages.append({"role": "assistant", "content": response.text})
 st.markdown("##### 💡 點選問題選項：")
 col1, col2, col3, col4 = st.columns(4)
 
