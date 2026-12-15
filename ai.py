@@ -336,7 +336,7 @@ def handle_user_input(user_text):
         messages_for_api.append({"role": msg["role"], "content": msg["content"]})
 
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=messages_for_api,
     )
     reply = response.choices[0].message.content
