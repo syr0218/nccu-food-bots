@@ -330,7 +330,7 @@ if "messages" not in st.session_state:
 def handle_user_input(user_text):
     st.session_state.messages.append({"role": "user", "content": user_text})
 
-    messages_for_api = [{"role": "system", "content": SYSTEM_INSTRUCTION}]
+    messages_for_api = [{"role": "system", "content": SYSTEM_PROMPT}]
     for msg in st.session_state.messages:
         messages_for_api.append({"role": msg["role"], "content": msg["content"]})
 
