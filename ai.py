@@ -3,7 +3,7 @@ from google import genai
 from google.genai import types
 
 API_KEY = "AQ.Ab8RN6JcEdHgmguNKDqsoIKgkru21k-M4SDSiU1gTEnVbpN_2w"
-client = genai.Client(api_key=API_KEY)
+client = genai.Client(vertexai=True,api_key=API_KEY)
 NCCU_RESTAURANTS_DB = """
 【政大周邊餐廳資料庫】
 1. 高句麗
